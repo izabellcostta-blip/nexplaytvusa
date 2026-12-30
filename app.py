@@ -483,7 +483,17 @@ except Exception:
 
 
 
-POLICY_SHELL = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05080f"><title>{title} | NETPLAY TV USA</title><meta name="robots" content="index,follow"><style>:root{{--bg:#05080f;--line:#1c2940;--text:#f5f7fb;--muted:#9eacc2;--blue:#3188ff}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}}a{{color:#78b4ff}}.container{{width:min(850px,calc(100% - 30px));margin:auto}}.policy-page{{padding:55px 0}}.policy-content{{background:#0a111e;border:1px solid var(--line);border-radius:20px;padding:34px}}h1{{font-size:36px}}h2{{font-size:22px;margin-top:28px}}p,li{{color:var(--muted);line-height:1.8}}.back{{display:inline-block;margin-bottom:22px;text-decoration:none}}</style></head><body><main class="policy-page"><div class="container"><a class="back" href="/">← Voltar para NETPLAY TV USA</a><article class="policy-content">{body}</article></div></main></body></html>"""
+POLICY_SHELL = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05080f"><title>{title} | NETPLAY TV USA</title><meta name="robots" content="index,follow"><style>:root{{--bg:#05080f;--line:#1c2940;--text:#f5f7fb;--muted:#9eacc2;--blue:#3188ff}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}}a{{color:#78b4ff}}.container{{width:min(850px,calc(100% - 30px));margin:auto}}.policy-page{{padding:55px 0}}.policy-content{{background:#0a111e;border:1px solid var(--line);border-radius:20px;padding:34px}}h1{{font-size:36px}}h2{{font-size:22px;margin-top:28px}}p,li{{color:var(--muted);line-height:1.8}}.back{{display:inline-block;margin-bottom:22px;text-decoration:none}}
+/* Menu mobile visível — botões abaixo da logo */
+@media(max-width:760px){
+  .nav{height:auto!important;min-height:0!important;flex-wrap:wrap;padding:10px 0 12px;row-gap:10px}
+  .logo{width:62px;height:62px;flex:0 0 auto}
+  .lang{margin-left:auto!important;flex:0 0 auto}
+  .navlinks{display:flex!important;order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:center;gap:8px;margin:0!important}
+  .navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid rgba(98,183,255,.45);border-radius:999px;background:rgba(49,136,255,.12);color:#eaf4ff!important;font-size:13px;font-weight:800;white-space:nowrap}
+  .navlinks a:nth-child(3){display:inline-flex!important}
+}
+</style></head><body><main class="policy-page"><div class="container"><a class="back" href="/">← Voltar para NETPLAY TV USA</a><article class="policy-content">{body}</article></div></main></body></html>"""
 
 @app.route("/privacidade")
 def privacy_policy():
