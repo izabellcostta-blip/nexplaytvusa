@@ -22,7 +22,8 @@ FAQ = [
 ("Como funciona o teste grátis?", "Você pode solicitar um teste grátis de 2 horas. Assim, você conhece a experiência NETPLAY TV USA antes de escolher um plano."),
 ("O que está incluso nos planos?", "Os planos dão acesso aos conteúdos disponíveis na opção escolhida, incluindo canais ao vivo, filmes, séries e conteúdos infantis, conforme a disponibilidade do serviço."),
 ("Como faço para renovar meu plano?", "Entre em contato com nossa equipe pelo WhatsApp e informe que deseja renovar. Nossa equipe orientará você sobre as opções disponíveis."),
-("Como consigo ajuda se tiver dificuldade para acessar?", "Se tiver dificuldade para acessar, fale com o suporte pelo WhatsApp e informe o dispositivo que está utilizando para receber orientação.")]
+("Como consigo ajuda se tiver dificuldade para acessar?", "Se tiver dificuldade para acessar, fale com o suporte pelo WhatsApp e informe o dispositivo que está utilizando para receber orientação."),
+("Quais são as formas de pagamento?", "Aceitamos Pix, com conversão pela cotação do dia confirmada pela nossa equipe, e cartão por link do Mercado Pago, que aceita cartões internacionais e é enviado pela equipe. No momento, não aceitamos pagamento por contas dos Estados Unidos porque a documentação para abrir contas americanas ainda não está preparada.")]
 
 def wa(message=""):
     # All site CTAs must open the current WhatsApp number.
