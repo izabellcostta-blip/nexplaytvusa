@@ -28,7 +28,7 @@ def wa(message=""):
     # All site CTAs must open the current WhatsApp number.
     return USA_PRIMARY_WHATSAPP_URL + (("?text=" + quote(message)) if message else "")
 
-def render_page():
+def render_page(pagina="inicio"):
     plans_html = ""
     for name, regular, adult, best in PLANS:
         badge = '<span class="badge">MELHOR OFERTA</span>' if best else ""
@@ -144,8 +144,8 @@ footer{border-top-color:rgba(65,137,255,.15)}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 
-</style></head><body><header><div class="container nav"><a class="logo" href="#inicio" aria-label="NETPLAY TV USA"><img src="@@LOGO" alt="NETPLAY TV USA"></a><nav class="navlinks"><a href="#planos">TV</a><a href="#internet">Internet</a><a href="#combos">Combos</a><a href="#depoimentos">Avaliações</a><a href="#contato">Contato</a><a href="#revendedores">Revendedores IPTV</a><a href="#faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
-<section class="hero" id="inicio"><div class="container hero-inner"><div><div class="kicker">NETPLAY TV USA</div><h1>Seu entretenimento.<br><span>Do seu jeito.</span></h1><p class="hero-copy"><strong>Suporte e atendimento em português</strong>, planos flexíveis e teste grátis para você conhecer a experiência NETPLAY TV USA.</p><div class="actions"><a class="btn primary" href="#planos">Ver planos</a><a class="btn secondary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div><div class="trust"><span>Suporte em português</span><span>Pix e cartão</span><span>Teste grátis 6h ou 12h</span></div></div><div class="hero-photo"><img src="@@PHOTO" alt="Família reunida assistindo TV"></div></div></section>
+</style></head><body><header><div class="container nav"><a class="logo" href="#inicio" aria-label="NETPLAY TV USA"><img src="@@LOGO" alt="NETPLAY TV USA"></a><nav class="navlinks"><a href="/planos">TV</a><a href="/internet">Internet</a><a href="/internet">Combos</a><a href="/#depoimentos">Avaliações</a><a href="/contato">Contato</a><a href="/revendedor">Revendedores IPTV</a><a href="/faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
+<section class="hero" id="inicio"><div class="container hero-inner"><div><div class="kicker">NETPLAY TV USA</div><h1>Seu entretenimento.<br><span>Do seu jeito.</span></h1><p class="hero-copy"><strong>Suporte e atendimento em português</strong>, planos flexíveis e teste grátis para você conhecer a experiência NETPLAY TV USA.</p><div class="actions"><a class="btn primary" href="/planos">Ver planos</a><a class="btn secondary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div><div class="trust"><span>Suporte em português</span><span>Pix e cartão</span><span>Teste grátis 6h ou 12h</span></div></div><div class="hero-photo"><img src="@@PHOTO" alt="Família reunida assistindo TV"></div></div></section>
 <section id="vantagens"><div class="container"><div class="section-head"><div class="eyebrow">NETPLAY TV USA</div><h2>Entretenimento para acompanhar você.</h2><p>Conheça os diferenciais da experiência NETPLAY TV USA, com opções e conteúdos sujeitos à disponibilidade do serviço.</p></div><div class="service-grid"><article class="service-card"><div class="num">01</div><h3>Canais ao vivo</h3><p>Programação ao vivo para diferentes gostos e momentos.</p></article><article class="service-card"><div class="num">02</div><h3>Filmes e séries</h3><p>Opções de entretenimento para aproveitar quando quiser.</p></article><article class="service-card"><div class="num">03</div><h3>Esportes e novelas</h3><p>Conteúdos variados para acompanhar seus interesses.</p></article><article class="service-card"><div class="num">04</div><h3>Opções de conteúdo</h3><p>Planos com ou sem conteúdo adulto, conforme sua preferência.</p></article><article class="service-card"><div class="num">05</div><h3>Planos flexíveis</h3><p>Escolha entre opções mensais, trimestrais, semestrais e anuais.</p></article><article class="service-card"><div class="num">06</div><h3>Suporte em português</h3><p>Atendimento para orientar você na escolha e no uso do serviço.</p></article></div></div></section>
 
 <section id="depoimentos"><div class="container"><div class="section-head"><div class="eyebrow">AVALIAÇÕES</div><h2>O que a NETPLAY TV USA valoriza.</h2><p>Nosso compromisso é oferecer uma experiência simples, atendimento em português e orientação do começo ao fim.</p></div><div class="testimonial-viewport" aria-label="Mensagem da equipe NETPLAY TV USA"><div class="testimonial-track"><article class="testimonial-card"><div class="testimonial-top"><div class="avatar-anon" aria-hidden="true">N</div><div><div class="testimonial-name">Equipe NETPLAY TV USA</div><div class="testimonial-label">Mensagem da equipe</div></div></div><div class="stars">NOSSO COMPROMISSO</div><p>Na NETPLAY TV USA, trabalhamos para aproximar você das melhores opções de entretenimento e internet, com atendimento em português, transparência nas informações e suporte sempre que precisar.</p></article></div></div><div style="text-align:center;margin-top:24px"><a class="btn secondary" href="@@REVIEW" target="_blank" rel="noopener">Quero enviar minha avaliação</a></div></div></section>
@@ -422,6 +422,22 @@ footer{border-top-color:rgba(65,137,255,.15)}
     page = page.replace("@@CTA_SUPPORT", wa("Olá! Já sou cliente NETPLAY TV USA e preciso de suporte. Pode me ajudar?"))
     page = page.replace("@@REVIEW", wa("Olá! Sou cliente NETPLAY TV USA e gostaria de enviar uma avaliação sobre minha experiência. Gostaria de saber como autorizar a publicação anônima."))
     page = page.replace("@@PLANS", plans_html).replace("@@FAQ", faq_html)
+    import re as _re
+    _titulos={"inicio":"NETPLAY TV USA - Suporte em português","planos":"Planos - NETPLAY TV USA","internet":"Internet nos EUA - NETPLAY TV USA","como-baixar":"Como Baixar - NETPLAY TV USA","revendedor":"Seja Revendedor - NETPLAY TV USA","faq":"Perguntas Frequentes - NETPLAY TV USA","contato":"Contato - NETPLAY TV USA"}
+    _secoes={"inicio":["inicio","vantagens","trial"],"planos":["planos","trial","como-funciona"],"internet":["internet","combos","como-funciona"],"como-baixar":["como-funciona","trial","suporte"],"revendedor":["revendedores"],"faq":["faq"],"contato":["contato","suporte"]}
+    if pagina not in _secoes: pagina="inicio"
+    _main=_re.search(r"<main>(.*)</main>",page,_re.S)
+    if _main:
+        _partes=_re.split(r"(?=<section[ >])",_main.group(1)); _por={}
+        for _p in _partes:
+            _m=_re.search(r'<section[^>]*\bid="([^"]+)"',_p)
+            if _m: _por[_m.group(1)]=_p
+            elif 'class="trial"' in _p: _por["trial"]=_p
+        page=page[:_main.start(1)]+"".join(_por.get(_x,"") for _x in _secoes[pagina])+page[_main.end(1):]
+    page=_re.sub(r"<title>.*?</title>","<title>"+_titulos[pagina]+"</title>",page,count=1)
+    # favicon/logo oficial + whatsapp flutuante
+    page=page.replace("</head>",'<link rel="icon" href="/favicon.ico"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"></head>',1)
+    page=page.replace("</body>",'<a href="https://wa.me/12017789543" target="_blank" rel="noopener" aria-label="WhatsApp" style="position:fixed;right:18px;bottom:18px;z-index:99;background:#25d366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.4)">✆</a></body>',1)
     return page
 
 @app.route("/og-image.jpg")
@@ -437,7 +453,34 @@ def og_image():
 
 @app.route("/")
 def home():
-    return Response(render_page(), mimetype="text/html")
+    return Response(render_page("inicio"), mimetype="text/html")
+@app.route("/planos")
+def pagina_planos(): return Response(render_page("planos"), mimetype="text/html")
+@app.route("/internet")
+def pagina_internet(): return Response(render_page("internet"), mimetype="text/html")
+@app.route("/como-baixar")
+def pagina_como_baixar(): return Response(render_page("como-baixar"), mimetype="text/html")
+@app.route("/revendedor")
+def pagina_revendedor(): return Response(render_page("revendedor"), mimetype="text/html")
+@app.route("/faq")
+def pagina_faq(): return Response(render_page("faq"), mimetype="text/html")
+@app.route("/contato")
+def pagina_contato(): return Response(render_page("contato"), mimetype="text/html")
+try:
+    from icones import icone_bytes
+    @app.route("/favicon.ico")
+    def favicon(): return Response(icone_bytes("favicon-32.png"), mimetype="image/png")
+    @app.route("/apple-touch-icon.png")
+    def apple_icon(): return Response(icone_bytes("apple-touch-icon.png"), mimetype="image/png")
+    @app.route("/icon-192.png")
+    def icon192(): return Response(icone_bytes("icon-192.png"), mimetype="image/png")
+    @app.route("/icon-512.png")
+    def icon512(): return Response(icone_bytes("icon-512.png"), mimetype="image/png")
+    @app.route("/manifest.webmanifest")
+    def manifest(): return Response('{"name":"NETPLAY TV USA","short_name":"NetPlay USA","start_url":"/","display":"standalone","background_color":"#05080f","theme_color":"#05080f","icons":[{"src":"/icon-192.png","sizes":"192x192","type":"image/png"},{"src":"/icon-512.png","sizes":"512x512","type":"image/png"}]}', mimetype="application/manifest+json")
+except Exception:
+    pass
+
 
 
 POLICY_SHELL = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05080f"><title>{title} | NETPLAY TV USA</title><meta name="robots" content="index,follow"><style>:root{{--bg:#05080f;--line:#1c2940;--text:#f5f7fb;--muted:#9eacc2;--blue:#3188ff}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}}a{{color:#78b4ff}}.container{{width:min(850px,calc(100% - 30px));margin:auto}}.policy-page{{padding:55px 0}}.policy-content{{background:#0a111e;border:1px solid var(--line);border-radius:20px;padding:34px}}h1{{font-size:36px}}h2{{font-size:22px;margin-top:28px}}p,li{{color:var(--muted);line-height:1.8}}.back{{display:inline-block;margin-bottom:22px;text-decoration:none}}</style></head><body><main class="policy-page"><div class="container"><a class="back" href="/">← Voltar para NETPLAY TV USA</a><article class="policy-content">{body}</article></div></main></body></html>"""
