@@ -144,6 +144,15 @@ footer{border-top-color:rgba(65,137,255,.15)}
   *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
 }
 
+/* Menu mobile visível — botões abaixo da logo */
+@media(max-width:760px){
+  .nav{height:auto!important;min-height:0!important;flex-wrap:wrap;padding:10px 0 12px;row-gap:10px}
+  .logo{width:62px;height:62px;flex:0 0 auto}
+  .lang{margin-left:auto!important;flex:0 0 auto}
+  .navlinks{display:flex!important;order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:center;gap:8px;margin:0!important}
+  .navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid rgba(98,183,255,.45);border-radius:999px;background:rgba(49,136,255,.12);color:#eaf4ff!important;font-size:13px;font-weight:800;white-space:nowrap}
+  .navlinks a:nth-child(3){display:inline-flex!important}
+}
 </style></head><body><header><div class="container nav"><a class="logo" href="#inicio" aria-label="NETPLAY TV USA"><img src="@@LOGO" alt="NETPLAY TV USA"></a><nav class="navlinks"><a href="/planos">TV</a><a href="/internet">Internet</a><a href="/internet">Combos</a><a href="/#depoimentos">Avaliações</a><a href="/contato">Contato</a><a href="/revendedor">Revendedores IPTV</a><a href="/faq">FAQ</a></nav><button class="lang" id="langToggle" type="button" aria-label="Idioma: português" title="Idioma: português"><span class="lang-desktop">PT</span><span class="lang-mobile" aria-hidden="true">🇧🇷</span></button></div></header><main>
 <section class="hero" id="inicio"><div class="container hero-inner"><div><div class="kicker">NETPLAY TV USA</div><h1>Seu entretenimento.<br><span>Do seu jeito.</span></h1><p class="hero-copy"><strong>Suporte e atendimento em português</strong>, planos flexíveis e teste grátis para você conhecer a experiência NETPLAY TV USA.</p><div class="actions"><a class="btn primary" href="/planos">Ver planos</a><a class="btn secondary" href="@@WA" target="_blank" rel="noopener">Pedir teste grátis</a></div><div class="trust"><span>Suporte em português</span><span>Pix e cartão</span><span>Teste grátis 6h ou 12h</span></div></div><div class="hero-photo"><img src="@@PHOTO" alt="Família reunida assistindo TV"></div></div></section>
 <section id="vantagens"><div class="container"><div class="section-head"><div class="eyebrow">NETPLAY TV USA</div><h2>Entretenimento para acompanhar você.</h2><p>Conheça os diferenciais da experiência NETPLAY TV USA, com opções e conteúdos sujeitos à disponibilidade do serviço.</p></div><div class="service-grid"><article class="service-card"><div class="num">01</div><h3>Canais ao vivo</h3><p>Programação ao vivo para diferentes gostos e momentos.</p></article><article class="service-card"><div class="num">02</div><h3>Filmes e séries</h3><p>Opções de entretenimento para aproveitar quando quiser.</p></article><article class="service-card"><div class="num">03</div><h3>Esportes e novelas</h3><p>Conteúdos variados para acompanhar seus interesses.</p></article><article class="service-card"><div class="num">04</div><h3>Opções de conteúdo</h3><p>Planos com ou sem conteúdo adulto, conforme sua preferência.</p></article><article class="service-card"><div class="num">05</div><h3>Planos flexíveis</h3><p>Escolha entre opções mensais, trimestrais, semestrais e anuais.</p></article><article class="service-card"><div class="num">06</div><h3>Suporte em português</h3><p>Atendimento para orientar você na escolha e no uso do serviço.</p></article></div></div></section>
@@ -484,15 +493,6 @@ except Exception:
 
 
 POLICY_SHELL = """<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#05080f"><title>{title} | NETPLAY TV USA</title><meta name="robots" content="index,follow"><style>:root{{--bg:#05080f;--line:#1c2940;--text:#f5f7fb;--muted:#9eacc2;--blue:#3188ff}}*{{box-sizing:border-box}}body{{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Arial,sans-serif}}a{{color:#78b4ff}}.container{{width:min(850px,calc(100% - 30px));margin:auto}}.policy-page{{padding:55px 0}}.policy-content{{background:#0a111e;border:1px solid var(--line);border-radius:20px;padding:34px}}h1{{font-size:36px}}h2{{font-size:22px;margin-top:28px}}p,li{{color:var(--muted);line-height:1.8}}.back{{display:inline-block;margin-bottom:22px;text-decoration:none}}
-/* Menu mobile visível — botões abaixo da logo */
-@media(max-width:760px){
-  .nav{height:auto!important;min-height:0!important;flex-wrap:wrap;padding:10px 0 12px;row-gap:10px}
-  .logo{width:62px;height:62px;flex:0 0 auto}
-  .lang{margin-left:auto!important;flex:0 0 auto}
-  .navlinks{display:flex!important;order:3;flex:1 1 100%;flex-wrap:wrap;justify-content:center;gap:8px;margin:0!important}
-  .navlinks a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 13px;border:1px solid rgba(98,183,255,.45);border-radius:999px;background:rgba(49,136,255,.12);color:#eaf4ff!important;font-size:13px;font-weight:800;white-space:nowrap}
-  .navlinks a:nth-child(3){display:inline-flex!important}
-}
 </style></head><body><main class="policy-page"><div class="container"><a class="back" href="/">← Voltar para NETPLAY TV USA</a><article class="policy-content">{body}</article></div></main></body></html>"""
 
 @app.route("/privacidade")
