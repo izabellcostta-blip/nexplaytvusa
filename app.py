@@ -1,9 +1,42 @@
-from flask import Flask, Response, jsonify
+from flask import Flask, Response, jsonify, request
 import os
 import base64
 from urllib.parse import quote
 
 app = Flask(__name__)
+
+# ===== Seguranca (auditoria 2027-01-02): headers, limite de corpo e rate limit =====
+import time as _sec_time, collections as _sec_col
+app.config["MAX_CONTENT_LENGTH"] = 65536
+_SEC_RL = _sec_col.defaultdict(list)
+def _sec_ip():
+    return (request.headers.get("X-Forwarded-For") or request.remote_addr or "?").split(",")[0].strip()
+@app.before_request
+def _sec_rate_limit():
+    if request.method == "POST" and request.path in set():
+        lim, janela = 15, 600
+    elif request.path.startswith("/api/"):
+        lim, janela = 180, 60
+    else:
+        return None
+    agora = _sec_time.time(); chave = (_sec_ip(), request.path)
+    hits = [t for t in _SEC_RL[chave] if agora - t < janela]
+    if len(hits) >= lim:
+        _SEC_RL[chave] = hits
+        return ("Muitas tentativas. Aguarde alguns minutos e tente de novo.", 429)
+    hits.append(agora); _SEC_RL[chave] = hits
+    if len(_SEC_RL) > 5000: _SEC_RL.clear()
+    return None
+@app.after_request
+def _sec_headers(resp):
+    resp.headers.setdefault("X-Content-Type-Options", "nosniff")
+    resp.headers.setdefault("X-Frame-Options", "SAMEORIGIN")
+    resp.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    resp.headers.setdefault("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
+    resp.headers.setdefault("Content-Security-Policy", "frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'")
+    if request.headers.get("X-Forwarded-Proto") == "https":
+        resp.headers.setdefault("Strict-Transport-Security", "max-age=31536000; includeSubDomains")
+    return resp
 USA_WHATSAPP = "12017789543"
 USA_WHATSAPP_URL = f"https://wa.me/{USA_WHATSAPP}"
 USA_PRIMARY_WHATSAPP = "12017789543"
