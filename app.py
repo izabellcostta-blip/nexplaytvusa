@@ -54,8 +54,8 @@ FAQ = [
 ("Como faço para renovar meu plano?", "Entre em contato com nossa equipe pelo WhatsApp e informe que deseja renovar. Nossa equipe orientará você sobre as opções disponíveis."),
 ("Como consigo ajuda se tiver dificuldade para acessar?", "Se tiver dificuldade para acessar, fale com o suporte pelo WhatsApp e informe o dispositivo que está utilizando para receber orientação."),
 ("Posso revender?", "Pode. Tem os planos Básico, Master e Ultra para revender, com teste grátis, suporte e Guia do Revendedor com banners e Jogos do Dia."),
-("O que é a ligação por token?", "É ligar o nosso servidor dentro do seu painel: US$ 70 por mês por cada servidor, com aplicativos parceiros de todos os servidores."),
-("E a Franquia Completa?", "US$ 180 por mês, com estrutura completa para vender, 3 servidores, DNS personalizada, aplicativos parceiros de todos os servidores e Guia do Revendedor."),
+("O que é a ligação por token?", "É ligar o nosso servidor dentro do seu painel: US$ 100 por mês por cada servidor, com aplicativos parceiros de todos os servidores."),
+("E a Franquia Completa?", "US$ 250 por mês, com estrutura completa para vender, 3 servidores, DNS personalizada, aplicativos parceiros de todos os servidores e Guia do Revendedor."),
 ("E o aplicativo com a minha logo?", "No fechamento, junto com a explicação dos planos, oferecemos também o aplicativo com a sua logo e você decide se quer ou não: US$ 60 para criar e US$ 30/mês para manter rodando, somado ao plano. Com aplicativo, Básico US$ 120 no 1º mês e depois US$ 110/mês; Master US$ 150 e depois US$ 150/mês; Ultra US$ 180 e depois US$ 190/mês."),
 ("Quais são as formas de pagamento?", "Aceitamos Pix, com conversão pela cotação do dia confirmada pela nossa equipe, e cartão por link do Mercado Pago, que aceita cartões internacionais e é enviado pela equipe. No momento, não aceitamos pagamento por contas dos Estados Unidos porque a documentação para abrir contas americanas ainda não está preparada.")]
 
